@@ -1,0 +1,47 @@
+# ======================================================================
+#  larcorealg main build file
+#
+#  cd .../path/to/build/directory
+#  source .../path/to/larcorealg/ups/setup_for_development <-d|-p>
+#  buildtool [-I /install/path] -bt[i] -jN
+# ======================================================================
+
+cmake_minimum_required(VERSION 3.20 FATAL_ERROR)
+
+find_package(cetmodules 3.24.00 REQUIRED)
+project(larrecoalg VERSION 10.00.00 LANGUAGES CXX)
+
+include(CetCMakeEnv)
+cet_cmake_env()
+
+cet_set_compiler_flags(DIAGS CAUTIOUS
+  WERROR
+  NO_UNDEFINED
+  EXTRA_FLAGS -pedantic -Wno-unused-local-typedefs
+)
+
+cet_report_compiler_flags(REPORT_THRESHOLD VERBOSE)
+
+find_package(nusimdata REQUIRED EXPORT)
+
+find_package(canvas REQUIRED EXPORT)
+find_package(messagefacility REQUIRED EXPORT)
+find_package(fhiclcpp REQUIRED EXPORT)
+find_package(cetlib REQUIRED EXPORT)
+find_package(cetlib_except REQUIRED EXPORT)
+
+find_package(Boost REQUIRED EXPORT)
+find_package(ROOT COMPONENTS Core EG Hist Physics REQUIRED EXPORT)
+
+find_package(lardataobj REQUIRED EXPORT)
+find_package(larcorealg REQUIRED EXPORT)
+find_package(larcoreobj REQUIRED EXPORT)
+
+# source
+add_subdirectory(larrecoalg)
+
+# tests
+add_subdirectory(test)
+
+# packaging utility
+cet_cmake_config()
